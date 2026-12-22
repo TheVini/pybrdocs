@@ -111,6 +111,13 @@ pytest_add_cli_args = [
     "--no-cov",
     "--ignore=tests/test_examples.py",
     "--ignore=tests/test_packaging.py",
+    # O mutmut roda os testes numa cópia (mutants/) que só tem o código e os
+    # testes. Estes leem arquivos da raiz (CHANGELOG, READMEs, docs/, workflows)
+    # e não exercitam o código do pacote: sem eles a coleta falhava.
+    "--ignore=tests/test_changelog.py",
+    "--ignore=tests/test_docs.py",
+    "--ignore=tests/test_readme_en.py",
+    "--ignore=tests/test_conferir_dados.py",
 ]
 pytest_add_cli_args_test_selection = ["tests/"]
 

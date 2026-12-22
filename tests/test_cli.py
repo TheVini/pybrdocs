@@ -211,6 +211,9 @@ def test_dunder_main_exits_with_the_code(monkeypatch):
     import runpy
 
     monkeypatch.setattr(sys, "argv", ["pybrdocs", "cpf", "validar", "1"])
+    # Se outro teste já importou pybrdocs.__main__ (o mutmut roda a suíte numa
+    # ordem própria), o runpy emite RuntimeWarning, que o pytest trata como erro.
+    monkeypatch.delitem(sys.modules, "pybrdocs.__main__", raising=False)
     with pytest.raises(SystemExit) as info:
         runpy.run_module("pybrdocs", run_name="__main__")
     assert info.value.code == 1
